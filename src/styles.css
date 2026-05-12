@@ -1,0 +1,199 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Brand tokens */
+  --color-warm-black: var(--warm-black);
+  --color-coconut: var(--coconut);
+  --color-tea-beige: var(--tea-beige);
+  --color-cinnamon: var(--cinnamon);
+  --color-bronze: var(--bronze);
+  --color-forest: var(--forest);
+  --color-leaf: var(--leaf);
+  --color-earth: var(--earth);
+
+  --font-serif: 'Cormorant Garamond', ui-serif, Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+:root {
+  --radius: 0.25rem;
+
+  /* Brand palette — Midnight Tropical Luxury */
+  --warm-black: oklch(0.16 0.005 60);
+  --coconut: oklch(0.985 0.005 80);
+  --tea-beige: oklch(0.86 0.025 75);
+  --cinnamon: oklch(0.65 0.08 65);
+  --bronze: oklch(0.55 0.06 60);
+  --forest: oklch(0.28 0.03 150);
+  --leaf: oklch(0.45 0.07 145);
+  --earth: oklch(0.35 0.04 50);
+
+  /* Semantic mapping (dark luxury default) */
+  --background: var(--warm-black);
+  --foreground: var(--coconut);
+  --card: oklch(0.20 0.006 60);
+  --card-foreground: var(--coconut);
+  --popover: oklch(0.20 0.006 60);
+  --popover-foreground: var(--coconut);
+  --primary: var(--cinnamon);
+  --primary-foreground: var(--warm-black);
+  --secondary: oklch(0.24 0.006 60);
+  --secondary-foreground: var(--coconut);
+  --muted: oklch(0.22 0.005 60);
+  --muted-foreground: oklch(0.70 0.015 75);
+  --accent: var(--cinnamon);
+  --accent-foreground: var(--warm-black);
+  --destructive: oklch(0.55 0.18 25);
+  --destructive-foreground: var(--coconut);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 12%);
+  --ring: var(--cinnamon);
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html, body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  ::selection { background: var(--cinnamon); color: var(--warm-black); }
+}
+
+/* Grain overlay */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.glass {
+  background: color-mix(in oklab, var(--warm-black) 60%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+}
+
+.eyebrow {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.32em;
+  font-weight: 500;
+  color: var(--cinnamon);
+}
+
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--cinnamon) 60%, transparent), transparent);
+}
+
+/* Animations */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes scale-reveal {
+  from { transform: scale(1.08); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(0) scale(1); }
+  50% { opacity: 0.5; }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.4); }
+}
+
+.anim-fade-up { animation: fade-up 1.2s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-fade-in { animation: fade-in 1.4s ease-out both; }
+.anim-reveal { animation: scale-reveal 1.6s cubic-bezier(0.16,1,0.3,1) both; }
+.anim-float { animation: float-slow 6s ease-in-out infinite; }
+
+.delay-1 { animation-delay: 0.15s; }
+.delay-2 { animation-delay: 0.30s; }
+.delay-3 { animation-delay: 0.45s; }
+.delay-4 { animation-delay: 0.60s; }
+.delay-5 { animation-delay: 0.75s; }
+
+/* Editorial helpers */
+.headline {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.headline em { font-style: italic; color: var(--cinnamon); font-weight: 300; }
+
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.link-underline::after {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: currentColor;
+  transition: width 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.link-underline:hover::after { width: 3.5rem; }
+
+.image-mask { overflow: hidden; }
+.image-mask img {
+  transition: transform 1.2s cubic-bezier(0.16,1,0.3,1), filter 0.8s ease;
+}
+.image-mask:hover img { transform: scale(1.04); }
+
+/* Smooth scroll */
+html { scroll-behavior: smooth; }
